@@ -1,0 +1,3 @@
+/home/humble/remote_dev/CMakeFiles/learn_cmake.dir
+/home/humble/remote_dev/CMakeFiles/edit_cache.dir
+/home/humble/remote_dev/CMakeFiles/rebuild_cache.dir
