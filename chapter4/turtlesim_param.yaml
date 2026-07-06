@@ -1,0 +1,14 @@
+/turtlesim:
+  ros__parameters:
+    background_b: 204
+    background_g: 237
+    background_r: 199
+    qos_overrides:
+      /parameter_events:
+        publisher:
+          depth: 1000
+          durability: volatile
+          history: keep_last
+          reliability: reliable
+    use_sim_time: false
+
