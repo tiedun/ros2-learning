@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fishbot">
+    <!-- 基座组件 -->
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/base.urdf.xacro" />
+    <!-- 传感器组件 -->
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/sensor/imu.urdf.xacro" />
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/sensor/laser.urdf.xacro" />
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/sensor/camera.urdf.xacro" />
+
+    <!-- 执行器组件 -->
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/actuator/wheel.urdf.xacro" />
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/actuator/caster.urdf.xacro" />
+
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/plugins/gazebo_control_plugin.xacro" />
+
+    <!-- 基座 -->
+    <xacro:base_xacro length="0.12" radius="0.1" />
+    
+    <!-- 传感器 -->
+    <xacro:imu_xacro xyz="0 0 0.02" />
+    <xacro:laser_xacro xyz="0 0 0.10" />
+    <xacro:camera_xacro xyz="0.10 0 0.075" />
+
+    <!-- 执行器主动轮 + 从动轮 -->
+    <xacro:wheel_xacro wheel_name="left" xyz="0 0.10 -0.06" />
+    <xacro:wheel_xacro wheel_name="right" xyz="0 -0.10 -0.06" />
+    <xacro:caster_xacro caster_name="front" xyz="0.08 0.0 -0.076" />
+    <xacro:caster_xacro caster_name="back" xyz="-0.08 0.0 -0.076" />
+
+    <xacro:gazebo_control_plugin />
+</robot>
