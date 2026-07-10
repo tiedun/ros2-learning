@@ -27,17 +27,33 @@ def generate_launch_description():
 
     # 通过 IncludeLaunchDescription 包含另外一个 launch 文件
     launch_gazebo = launch.actions.IncludeLaunchDescription(
-        PythonLaunchDescriptionSource([get_package_share_directory(
-            'gazebo_ros'), '/launch', '/gazebo.launch.py']),
+        PythonLaunchDescriptionSource([
+            get_package_share_directory(
+            'gazebo_ros'), 
+            '/launch', 
+            '/gazebo.launch.py'
+        ]),
       	# 传递参数
-        launch_arguments=[('world', default_world_path),('verbose','true')]
+        launch_arguments=[
+            ('world', default_world_path),
+            ('verbose', 'true'),
+            ('factory', 'true'),
+        ]
     )
     # 请求 Gazebo 加载机器人
     spawn_entity_node = launch_ros.actions.Node(
         package='gazebo_ros',
         executable='spawn_entity.py',
         arguments=['-topic', '/robot_description',
-                   '-entity', robot_name_in_model, ])
+                   '-entity', robot_name_in_model, 
+                   '-timeout', '120',
+        ]
+    )
+
+    spawn_entity_node = launch.actions.TimerAction(
+        period=5.0,
+        actions=[spawn_entity_node]
+    )
     
     # 加载并激活 fishbot_joint_state_broadcaster 控制器
     # load_joint_state_controller = launch.actions.ExecuteProcess(

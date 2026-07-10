@@ -11,7 +11,12 @@
     <xacro:include filename="$(find first_bot_description)/urdf/firstbot/actuator/wheel.urdf.xacro" />
     <xacro:include filename="$(find first_bot_description)/urdf/firstbot/actuator/caster.urdf.xacro" />
 
-    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/plugins/gazebo_control_plugin.xacro" />
+    <!-- 两轮差速插件 -->
+    <!-- <xacro:include filename="$(find first_bot_description)/urdf/firstbot/plugins/gazebo_control_plugin.xacro" /> -->
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/first_bot.ros2_control.xacro" />
+
+    <!-- 激光雷达传感器插件 -->
+    <xacro:include filename="$(find first_bot_description)/urdf/firstbot/plugins/gazebo_sensor_plugin.xacro" />
 
     <!-- 基座 -->
     <xacro:base_xacro length="0.12" radius="0.1" />
@@ -27,5 +32,10 @@
     <xacro:caster_xacro caster_name="front" xyz="0.08 0.0 -0.076" />
     <xacro:caster_xacro caster_name="back" xyz="-0.08 0.0 -0.076" />
 
-    <xacro:gazebo_control_plugin />
+    <!-- 两轮差速插件 -->
+    <!-- <xacro:gazebo_control_plugin /> -->
+    <xacro:first_bot_ros2_control />
+
+    <!-- 激光雷达传感器插件 -->
+    <xacro:gazebo_sensor_plugin />
 </robot>
