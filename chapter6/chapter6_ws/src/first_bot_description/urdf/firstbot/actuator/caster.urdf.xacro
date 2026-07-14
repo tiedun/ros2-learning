@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
     <xacro:macro name="caster_xacro" params="caster_name xyz">
-        <gazebo reference="${caster_name}_wheel_link">
+        <gazebo reference="${caster_name}_caster_link">
             <mu1 value="0.0" />
             <mu2 value="20.0" />
             <kp value="10000000000.0" />
